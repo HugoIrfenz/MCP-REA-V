@@ -1,0 +1,25 @@
+<template>
+  <section class="shot" data-composition-id="explore" data-width="1280" data-height="720" data-duration="5.3">
+    <h2 class="headline">PERTAMA, RASA INGIN TAHU.</h2>
+    <div class="cat-icon diagram-cat explore-cat" aria-hidden="true"><b></b></div>
+    <span class="under left-under">KUCING</span>
+    <div class="cup target-cup" aria-hidden="true"></div>
+    <span class="under right-under">GELAS</span>
+    <span class="reaction target-reaction">?</span>
+    <i class="arc explore-arc" aria-hidden="true"></i>
+    <p class="pill takeaway explore-note">DISENTUH. TERUS LIHAT APA YANG TERJADI.</p>
+  </section>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.from(".explore-cat", { opacity: 0.4, x: 32, duration: 0.39, ease: "power2.out" }, 0);
+      tl.from(".target-cup, .right-under", { opacity: 0, scale: 0.8, duration: 0.33, ease: "back.out(1.4)" }, 0.35);
+      tl.from(".explore-arc", { clipPath: "inset(0 100% 0 0)", duration: 0.62, ease: "power2.inOut" }, 0.48);
+      tl.from(".target-reaction", { scale: 0, opacity: 0, duration: 0.26, ease: "back.out(1.8)" }, 1.05);
+      tl.to(".target-cup", { rotation: 14, x: 12, duration: 0.19, repeat: 1, yoyo: true }, 1.10);
+      tl.from(".explore-note", { opacity: 0, y: 7, duration: 0.27 }, 1.5);
+      window.__timelines = window.__timelines || {};
+      window.__timelines.explore = tl;
+    })();
+  </script>
+</template>

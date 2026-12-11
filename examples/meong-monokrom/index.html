@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kenapa Kucing Dibilang Nakal? — Monokrom</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+</head>
+<body>
+  <main id="video" data-composition-id="meong-monokrom" data-start="0"
+        data-duration="21" data-width="1280" data-height="720" data-fps="30">
+    <!-- data-start memakai waktu video. Timeline di dalam adegan mulai dari nol. -->
+    <div class="scene" id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html"
+         data-start="0" data-duration="4" data-width="1280" data-height="720" data-track-index="0"></div>
+    <div class="scene" id="explore" data-composition-id="explore" data-composition-src="compositions/explore.html"
+         data-start="4" data-duration="5.3" data-width="1280" data-height="720" data-track-index="0"></div>
+    <div class="scene" id="scratch" data-composition-id="scratch" data-composition-src="compositions/scratch.html"
+         data-start="9.3" data-duration="5.3" data-width="1280" data-height="720" data-track-index="0"></div>
+    <div class="scene" id="play" data-composition-id="play" data-composition-src="compositions/play.html"
+         data-start="14.6" data-duration="6.4" data-width="1280" data-height="720" data-track-index="0"></div>
+    <audio id="sound-design" class="clip" src="assets/sfx.wav" data-start="0"
+           data-duration="21" data-track-index="1" data-volume="0.85"></audio>
+  </main>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines["meong-monokrom"] = gsap.timeline({ paused: true });
+  </script>
+</body>
+</html>

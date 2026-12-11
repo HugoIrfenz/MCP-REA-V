@@ -1,0 +1,38 @@
+<template>
+  <section class="shot" data-composition-id="hook" data-width="1280" data-height="720" data-duration="4">
+    <h1 class="headline hook-title">KENAPA KUCING<br>DIBILANG NAKAL?</h1>
+    <div class="main-diagram hook-diagram">
+      <div class="cat-icon hook-cat" aria-hidden="true"><b></b></div>
+      <div class="cup hook-cup" aria-hidden="true"></div>
+      <span class="under cat-under hook-under">KUCING</span>
+      <span class="under cup-under hook-under">GELAS</span>
+      <span class="reaction hook-reaction">?!</span>
+      <i class="float float-one" aria-hidden="true"></i>
+      <i class="float float-two" aria-hidden="true"></i>
+      <i class="float float-three" aria-hidden="true"></i>
+    </div>
+    <div class="verdict">
+      <span class="pill verdict-pill">SEBENTAR.</span>
+      <span class="verdict-word">NAKAL?</span>
+      <i class="cross-mark" aria-hidden="true"></i>
+    </div>
+  </section>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.from(".hook-title", { opacity: 0.3, y: 9, duration: 0.32 }, 0);
+      tl.from(".hook-cat, .hook-cup", { opacity: 0.3, y: 14, stagger: 0.13, duration: 0.38, ease: "power2.out" }, 0.08);
+      tl.from(".hook-reaction", { opacity: 0, scale: 0.45, duration: 0.22, ease: "back.out(1.7)" }, 1.04);
+      tl.to(".hook-cup", { x: 28, rotation: 13, duration: 0.19 }, 1.03);
+      tl.to(".hook-cup", { x: 57, y: 108, rotation: 80, opacity: 0, duration: 0.29, ease: "power2.in" }, 1.22);
+      tl.to(".float", { y: -32, rotation: "+=21", duration: 2.5, ease: "none", stagger: 0.04 }, 0);
+      tl.to(".hook-title", { opacity: 0, duration: 0.18 }, 2.76);
+      tl.to(".hook-diagram", { opacity: 0.18, duration: 0.26 }, 2.76);
+      tl.from(".verdict", { opacity: 0, duration: 0.16 }, 2.88);
+      tl.from(".verdict-word", { scale: 0.65, duration: 0.25, ease: "back.out(1.7)" }, 2.89);
+      tl.from(".cross-mark", { scale: 0.35, opacity: 0, duration: 0.25, ease: "power2.out" }, 3.08);
+      window.__timelines = window.__timelines || {};
+      window.__timelines.hook = tl;
+    })();
+  </script>
+</template>

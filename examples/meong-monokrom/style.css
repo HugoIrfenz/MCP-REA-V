@@ -1,0 +1,370 @@
+:root {
+  --black: #030303;
+  --white: #f9f9f9;
+  --glow: 0 0 11px #ffffff6b, 0 0 32px #ffffff4d;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--white); background: var(--black); font-family: Arial, Helvetica, sans-serif; }
+h1, h2, p { margin: 0; }
+
+#video {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  background: #030303;
+}
+
+#video::before, #video::after { content: ""; position: absolute; pointer-events: none; }
+#video::before {
+  inset: 0;
+  background-image: radial-gradient(circle, #e7e7e719 1.24px, transparent 1.65px);
+  background-position: 15px 17px;
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse at center, #000 24%, #0009 80%, transparent);
+}
+
+#video::after {
+  top: 547px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #d4d4d488 0 9px, transparent 9px 16px);
+}
+
+.scene, .shot, .main-diagram { position: absolute; inset: 0; }
+.scene { z-index: 1; }
+
+.headline {
+  position: absolute;
+  top: 75px;
+  left: 80px;
+  right: 80px;
+  text-align: center;
+  font-size: 42px;
+  line-height: 1.24;
+  font-weight: 750;
+  text-shadow: var(--glow);
+}
+
+.hook-title { top: 56px; }
+
+.cat-icon {
+  position: absolute;
+  bottom: 173px;
+  width: 110px;
+  height: 182px;
+  isolation: isolate;
+  color: var(--white);
+  filter: drop-shadow(0 0 10px #ffffff52) drop-shadow(0 0 21px #ffffff2d);
+  transform-origin: bottom center;
+}
+
+/* Kepala, telinga, badan, dan ekor semuanya dibentuk di CSS. */
+.cat-icon::before, .cat-icon::after, .cat-icon b, .cat-icon b::before, .cat-icon b::after {
+  position: absolute;
+  display: block;
+}
+
+.cat-icon::before {
+  content: "";
+  z-index: 1;
+  left: 2px;
+  right: 2px;
+  bottom: 0;
+  height: 113px;
+  border: 3px solid #161616;
+  border-radius: 52px 52px 3px 3px;
+  background: currentColor;
+}
+
+.cat-icon::after {
+  content: "";
+  right: -32px;
+  bottom: 10px;
+  width: 47px;
+  height: 48px;
+  border: 12px solid currentColor;
+  border-left: 0;
+  border-top-color: transparent;
+  border-radius: 0 0 45px 4px;
+  transform: rotate(-10deg);
+}
+
+.cat-icon b {
+  z-index: 2;
+  top: 12px;
+  left: 16px;
+  width: 78px;
+  height: 65px;
+  border: 3px solid #161616;
+  border-radius: 45%;
+  background: currentColor;
+}
+
+.cat-icon b::before, .cat-icon b::after {
+  content: "";
+  top: -15px;
+  width: 30px;
+  height: 37px;
+  background: currentColor;
+  clip-path: polygon(0% 100%, 8% 8%, 100% 69%, 100% 100%);
+}
+
+.cat-icon b::before { left: 2px; }
+.cat-icon b::after { right: 2px; transform: scaleX(-1); }
+.hook-cat { left: 435px; }
+.diagram-cat { left: 269px; }
+.final-cat { left: 586px; }
+
+.under {
+  position: absolute;
+  top: 567px;
+  text-align: center;
+  width: 200px;
+  color: #eeeeee;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.19em;
+  text-shadow: 0 0 9px #fff7;
+}
+
+.cat-under { left: 389px; }
+.cup-under { left: 720px; }
+.left-under { left: 224px; }
+.right-under { left: 798px; }
+.middle-under { left: 540px; }
+.post-under { left: 881px; }
+.wand-under { left: 200px; }
+
+.cup {
+  position: absolute;
+  width: 96px;
+  height: 112px;
+  border: 5px solid var(--white);
+  border-radius: 10px 10px 26px 26px;
+  background: #171717;
+  box-shadow: 0 0 14px #fff5, inset 0 0 11px #fff2;
+  transform-origin: right bottom;
+}
+
+.cup::before, .cup::after { content: ""; position: absolute; }
+.cup::before {
+  right: -39px;
+  top: 18px;
+  width: 35px;
+  height: 52px;
+  border: 5px solid var(--white);
+  border-left: 0;
+  border-radius: 0 24px 24px 0;
+  box-shadow: 7px 0 13px #fff3;
+}
+
+.cup::after {
+  top: 19px;
+  left: 12px;
+  width: 25px;
+  height: 2px;
+  background: #fff9;
+}
+
+.hook-cup { left: 772px; top: 435px; }
+.target-cup { left: 850px; top: 371px; }
+
+.reaction {
+  position: absolute;
+  font-size: 45px;
+  font-weight: 800;
+  text-shadow: var(--glow);
+}
+
+.hook-reaction { left: 891px; top: 339px; }
+.target-reaction { left: 896px; top: 294px; }
+
+.float {
+  position: absolute;
+  width: 44px;
+  height: 25px;
+  border: 2px solid #fff2;
+  border-top-color: #fff3;
+  border-radius: 4px 4px 11px 11px;
+}
+
+.float-one { top: 354px; left: 241px; transform: rotate(22deg); }
+.float-two { top: 304px; right: 242px; transform: rotate(-28deg); }
+.float-three { top: 430px; left: 642px; transform: rotate(16deg); }
+
+.pill {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  padding: 11px 23px;
+  border: 2px solid #ececec;
+  border-radius: 46px;
+  background: #090909;
+  box-shadow: 0 0 13px #fff4;
+  font-size: 19px;
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: 0.15em;
+  text-align: center;
+}
+
+.takeaway { top: 158px; }
+.verdict { position: absolute; inset: 0; }
+.verdict-pill { top: 82px; }
+.verdict-word {
+  display: block;
+  position: absolute;
+  top: 238px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 129px;
+  line-height: 1.04;
+  font-weight: 800;
+  text-shadow: var(--glow);
+}
+
+.cross-mark {
+  position: absolute;
+  top: 168px;
+  left: 474px;
+  width: 332px;
+  height: 318px;
+}
+
+.cross-mark::before, .cross-mark::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -36px;
+  width: 405px;
+  height: 5px;
+  border-radius: 999px;
+  background: #eeeeee;
+  box-shadow: var(--glow);
+}
+
+.cross-mark::before { transform: rotate(45deg); }
+.cross-mark::after { transform: rotate(-45deg); }
+
+.arc {
+  position: absolute;
+  height: 122px;
+  border-top: 3px dashed #d5d5d5bf;
+  border-radius: 50%;
+}
+
+.explore-arc { left: 411px; top: 325px; width: 413px; transform: rotate(-6deg); }
+.play-arc-left { left: 386px; top: 379px; width: 196px; transform: rotate(9deg); }
+.play-arc-right { left: 711px; top: 371px; width: 205px; transform: rotate(-10deg); }
+
+.sofa {
+  position: absolute;
+  left: 757px;
+  top: 403px;
+  width: 280px;
+  height: 145px;
+  filter: drop-shadow(0 0 10px #fff5);
+}
+
+.sofa b, .sofa i, .sofa::before, .sofa::after {
+  position: absolute;
+  display: block;
+  border: 4px solid var(--white);
+  background: #212121;
+}
+
+.sofa b { inset: 0 27px 43px; border-radius: 33px 33px 0 0; }
+.sofa i { inset: 79px 16px 12px; border-radius: 15px; background: #4a4a4a; }
+.sofa::before, .sofa::after { content: ""; z-index: 1; top: 49px; width: 44px; height: 91px; border-radius: 18px 18px 4px 4px; }
+.sofa::before { left: 0; }
+.sofa::after { right: 0; }
+
+.claws {
+  position: absolute;
+  top: 369px;
+  left: 709px;
+  display: flex;
+  gap: 13px;
+  transform: rotate(24deg);
+}
+
+.claws i {
+  width: 4px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: var(--glow);
+  transform-origin: top;
+}
+
+.claws i:nth-child(2) { height: 63px; }
+.claws i:nth-child(3) { height: 39px; }
+
+.post {
+  position: absolute;
+  top: 393px;
+  left: 947px;
+  width: 69px;
+  height: 154px;
+  border: 4px solid var(--white);
+  border-radius: 11px 11px 4px 4px;
+  background: repeating-linear-gradient(0deg, #8c8c8c61 0 2px, #222 2px 9px);
+  filter: drop-shadow(0 0 11px #fff5);
+}
+
+.post::before {
+  content: "";
+  position: absolute;
+  left: -31px;
+  bottom: -4px;
+  width: 122px;
+  height: 13px;
+  border: 3px solid var(--white);
+  border-radius: 7px;
+  background: #333;
+}
+
+.wand {
+  position: absolute;
+  left: 346px;
+  top: 357px;
+  width: 6px;
+  height: 139px;
+  border-radius: 7px;
+  background: var(--white);
+  filter: drop-shadow(0 0 9px #fff6);
+  transform: rotate(43deg);
+  transform-origin: bottom;
+}
+
+.wand::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 15px;
+  width: 30px;
+  height: 64px;
+  border: 2px solid #fff;
+  border-color: transparent #fff #fff transparent;
+  border-radius: 0 0 60% 0;
+  transform-origin: top;
+  transform: rotate(-44deg);
+}
+
+.wand i {
+  position: absolute;
+  left: 55px;
+  top: 68px;
+  width: 34px;
+  height: 43px;
+  border: 3px solid var(--white);
+  border-radius: 70% 10% 65% 36%;
+  background: #373737;
+  transform: rotate(-67deg);
+}

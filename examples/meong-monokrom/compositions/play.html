@@ -1,0 +1,27 @@
+<template>
+  <section class="shot" data-composition-id="play" data-width="1280" data-height="720" data-duration="6.4">
+    <h2 class="headline">KASIH TEMPAT BUAT MAIN.</h2>
+    <div class="cat-icon final-cat" aria-hidden="true"><b></b></div>
+    <span class="under middle-under">KUCING</span>
+    <div class="post" aria-hidden="true"></div>
+    <span class="under post-under">TIANG GARUK</span>
+    <div class="wand" aria-hidden="true"><i></i></div>
+    <span class="under wand-under">MAINAN PANCING</span>
+    <i class="arc play-arc-left" aria-hidden="true"></i>
+    <i class="arc play-arc-right" aria-hidden="true"></i>
+    <p class="pill takeaway play-note">AJAK MAIN. TARUH TIANG GARUK DEKAT SOFA.</p>
+  </section>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.from(".final-cat", { opacity: 0.3, y: 12, duration: 0.39 }, 0);
+      tl.from(".wand, .wand-under", { opacity: 0, x: 21, duration: 0.36, ease: "power2.out" }, 0.38);
+      tl.from(".post, .post-under", { opacity: 0, x: -21, duration: 0.36, ease: "power2.out" }, 0.72);
+      tl.from(".play-arc-left, .play-arc-right", { opacity: 0, duration: 0.32, stagger: 0.13 }, 0.87);
+      tl.from(".play-note", { opacity: 0, y: 7, duration: 0.34 }, 1.23);
+      tl.to(".wand", { rotation: -8, duration: 0.37, yoyo: true, repeat: 3, ease: "sine.inOut" }, 3.0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines.play = tl;
+    })();
+  </script>
+</template>
